@@ -10,6 +10,200 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      UserRole @default(EMPLOYEE)
+  isActive  Boolean  @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  employee  Employee?
+  auditLogs AuditLog[]
+  announcements Announcement[]
+  performanceReviews PerformanceReview[]
+  
+  @@map("users")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String?
+  oldValues Json?
+  newValues Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  
+  // Foreign Keys
+  userId    String
+  
+  // Relations
+  user      User @relation(fields: [userId], references: [id])
+  
+  @@map("audit_logs")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String
+  address     String?
+  phone       String?
+  email       String?
+  website     String?
+  logo        String?
+  settings    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("companies")
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  type        AnnouncementType @default(GENERAL)
+  priority    Priority @default(NORMAL)
+  isActive    Boolean  @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Foreign Keys
+  createdBy   String
+  
+  // Relations
+  createdByUser User @relation(fields: [createdBy], references: [id])
+  
+  @@map("announcements")
+}
+
+model Payslip {
+  id            String   @id @default(cuid())
+  month         Int
+  year          Int
+  basicSalary   Float
+  allowances    Float    @default(0)
+  deductions    Float    @default(0)
+  netSalary     Float
+  status        PayslipStatus @default(PENDING)
+  generatedAt   DateTime @default(now())
+  paidAt        DateTime?
+  
+  // Foreign Keys
+  employeeId    String
+  
+  // Relations
+  employee      Employee @relation(fields: [employeeId], references: [id])
+  
+  @@map("payslips")
+}
+
+model PerformanceReview {
+  id            String   @id @default(cuid())
+  period        String
+  goals         Json?
+  achievements  Json?
+  rating        Float?
+  comments      String?
+  status        ReviewStatus @default(PENDING)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Foreign Keys
+  employeeId    String
+  reviewedBy    String?
+  
+  // Relations
+  employee      Employee @relation(fields: [employeeId], references: [id])
+  reviewer      User?    @relation(fields: [reviewedBy], references: [id])
+  
+  @@map("performance_reviews")
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  employeeSkills EmployeeSkill[]
+  
+  @@map("skills")
+}
+
+model EmployeeSkill {
+  id          String   @id @default(cuid())
+  level       SkillLevel @default(BEGINNER)
+  certified   Boolean  @default(false)
+  certifiedAt DateTime?
+  createdAt   DateTime @default(now())
+  
+  // Foreign Keys
+  employeeId  String
+  skillId     String
+  
+  // Relations
+  employee    Employee @relation(fields: [employeeId], references: [id])
+  skill       Skill    @relation(fields: [skillId], references: [id])
+  
+  @@unique([employeeId, skillId])
+  @@map("employee_skills")
+}
+
+enum UserRole {
+  ADMIN
+  HR
+  EMPLOYEE
+}
+
+enum AnnouncementType {
+  GENERAL
+  URGENT
+  POLICY
+  EVENT
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum PayslipStatus {
+  PENDING
+  GENERATED
+  PAID
+  CANCELLED
+}
+
+enum ReviewStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+
 model Department {
   id          String   @id @default(cuid())
   name        String   @unique
@@ -55,12 +249,17 @@ model Employee {
   // Foreign Keys
   departmentId String
   positionId   String
+  userId       String?  @unique
   
   // Relations
   department   Department @relation(fields: [departmentId], references: [id])
   position     Position   @relation(fields: [positionId], references: [id])
+  user         User?      @relation(fields: [userId], references: [id])
   leaves       Leave[]
   attendances  Attendance[]
+  payslips     Payslip[]
+  performanceReviews PerformanceReview[]
+  skills       EmployeeSkill[]
   
   @@map("employees")
 }

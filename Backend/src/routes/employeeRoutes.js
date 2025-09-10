@@ -1,6 +1,8 @@
 const express = require('express');
 const { validate } = require('../middleware/validation');
 const { catchAsync } = require('../middleware/errorHandler');
+const { authenticate, authorize, authorizeEmployeeAccess } = require('../middleware/auth');
+const { auditLog, captureOldValues } = require('../middleware/audit');
 const {
   createEmployeeSchema,
   updateEmployeeSchema,
@@ -16,6 +18,9 @@ const {
 } = require('../controllers/employeeController');
 
 const router = express.Router();
+
+// All routes require authentication
+router.use(authenticate);
 
 /**
  * @swagger
@@ -38,7 +43,8 @@ const router = express.Router();
  *                   items:
  *                     $ref: '#/components/schemas/Employee'
  */
-router.get('/', catchAsync(getAllEmployees));
+// Only Admin and HR can view all employees
+router.get('/', authorize('ADMIN', 'HR'), catchAsync(getAllEmployees));
 
 /**
  * @swagger
@@ -68,7 +74,7 @@ router.get('/', catchAsync(getAllEmployees));
  *       404:
  *         description: Employee not found
  */
-router.get('/:id', validate(getEmployeeSchema), catchAsync(getEmployeeById));
+router.get('/:id', validate(getEmployeeSchema), authorizeEmployeeAccess, catchAsync(getEmployeeById));
 
 /**
  * @swagger
@@ -127,7 +133,7 @@ router.get('/:id', validate(getEmployeeSchema), catchAsync(getEmployeeById));
  *       400:
  *         description: Validation error
  */
-router.post('/', validate(createEmployeeSchema), catchAsync(createEmployee));
+router.post('/', authorize('ADMIN', 'HR'), validate(createEmployeeSchema), auditLog('CREATE', 'EMPLOYEE'), catchAsync(createEmployee));
 
 /**
  * @swagger
@@ -186,7 +192,7 @@ router.post('/', validate(createEmployeeSchema), catchAsync(createEmployee));
  *       404:
  *         description: Employee not found
  */
-router.put('/:id', validate(updateEmployeeSchema), catchAsync(updateEmployee));
+router.put('/:id', authorize('ADMIN', 'HR'), validate(updateEmployeeSchema), captureOldValues, auditLog('UPDATE', 'EMPLOYEE'), catchAsync(updateEmployee));
 
 /**
  * @swagger
@@ -207,6 +213,6 @@ router.put('/:id', validate(updateEmployeeSchema), catchAsync(updateEmployee));
  *       404:
  *         description: Employee not found
  */
-router.delete('/:id', validate(deleteEmployeeSchema), catchAsync(deleteEmployee));
+router.delete('/:id', authorize('ADMIN', 'HR'), validate(deleteEmployeeSchema), auditLog('DELETE', 'EMPLOYEE'), catchAsync(deleteEmployee));
 
 module.exports = router;

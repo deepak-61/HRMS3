@@ -1,0 +1,52 @@
+{"level":"info","message":"::1 GET /api-docs 301 158 - 1.530 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/ 200 3087 - 3.397 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-init.js 200 34319 - 0.591 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui.css 200 155212 - 5.326 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-standalone-preset.js 200 250335 - 8.792 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-bundle.js 200 1507218 - 7.117 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::1 GET /api-docs/favicon-32x32.png 200 628 - 1.461 ms","service":"hrms-backend","timestamp":"2025-09-11 01:44:25"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /health 200 119 - 1.582 ms","service":"hrms-backend","timestamp":"2025-09-11 01:49:58"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/departments 200 1599 - 8.824 ms","service":"hrms-backend","timestamp":"2025-09-11 01:49:58"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/positions 200 1897 - 5.963 ms","service":"hrms-backend","timestamp":"2025-09-11 01:49:58"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/employees 200 4493 - 4.452 ms","service":"hrms-backend","timestamp":"2025-09-11 01:49:58"}
+{"level":"info","message":"::1 GET /api-docs/ 304 - - 2.733 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:39"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui.css 304 - - 2.228 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:39"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-bundle.js 304 - - 2.397 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:39"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-standalone-preset.js 304 - - 1.036 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:39"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-init.js 304 - - 0.822 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:39"}
+{"level":"info","message":"::1 GET / 404 48 - 1.046 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:47"}
+{"level":"info","message":"::1 GET /favicon.ico 404 59 - 0.651 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:47"}
+{"level":"info","message":"::1 GET /api-docs/ 304 - - 0.995 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:52"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui.css 304 - - 1.659 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:52"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-bundle.js 304 - - 1.754 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:52"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-standalone-preset.js 304 - - 0.941 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:52"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-init.js 304 - - 0.704 ms","service":"hrms-backend","timestamp":"2025-09-11 01:50:52"}
+{"level":"info","message":"::1 GET /health 200 119 - 1.687 ms","service":"hrms-backend","timestamp":"2025-09-11 02:07:30"}
+{"level":"info","message":"New user registered: cmfefyid50000cezww07vx4pv","service":"hrms-backend","timestamp":"2025-09-11 02:07:55"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/register 201 220 - 290.069 ms","service":"hrms-backend","timestamp":"2025-09-11 02:07:55"}
+{"level":"error","message":"400 - Validation Error: Password must be at least 6 characters - /api/v1/auth/register - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:07:55"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/register 400 1168 - 3.107 ms","service":"hrms-backend","timestamp":"2025-09-11 02:07:55"}
+{"level":"error","message":"400 - User with this email or username already exists - /api/v1/auth/register - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:15"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/register 400 290 - 17.276 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:15"}
+{"level":"info","message":"New user registered: cmfeg07zd0000y6d0y4zcfyan","service":"hrms-backend","timestamp":"2025-09-11 02:09:15"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/register 201 219 - 280.205 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:15"}
+{"level":"info","message":"New user registered: cmfeg086t0001y6d0dmke16tm","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/register 201 230 - 265.502 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"User logged in: cmfefyid50000cezww07vx4pv","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 497 - 291.235 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"User logged in: cmfeg07zd0000y6d0y4zcfyan","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 492 - 331.375 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"User logged in: cmfeg086t0001y6d0dmke16tm","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 511 - 266.574 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:16"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/users 200 700 - 37.430 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"403 - Access denied. Insufficient permissions. - /api/v1/users - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/users 403 814 - 13.076 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"403 - Access denied. Insufficient permissions. - /api/v1/users - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/users 403 814 - 14.028 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 200 273 - 12.130 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 200 272 - 12.762 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 200 283 - 14.613 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"401 - Invalid token. - /api/v1/auth/profile - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 401 1093 - 1.731 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"401 - Access denied. No token provided. - /api/v1/auth/profile - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 401 1131 - 1.648 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}

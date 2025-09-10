@@ -20,6 +20,13 @@ const options = {
       }
     ],
     components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT'
+        }
+      },
       schemas: {
         Employee: {
           type: 'object',
@@ -108,6 +115,38 @@ const options = {
             level: {
               type: 'integer',
               description: 'Level of the position'
+            }
+          }
+        },
+        User: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              description: 'Unique identifier for the user'
+            },
+            username: {
+              type: 'string',
+              description: 'Username of the user'
+            },
+            email: {
+              type: 'string',
+              format: 'email',
+              description: 'Email address of the user'
+            },
+            role: {
+              type: 'string',
+              enum: ['ADMIN', 'HR', 'EMPLOYEE'],
+              description: 'Role of the user'
+            },
+            isActive: {
+              type: 'boolean',
+              description: 'Whether the user account is active'
+            },
+            lastLogin: {
+              type: 'string',
+              format: 'date-time',
+              description: 'Last login timestamp'
             }
           }
         },

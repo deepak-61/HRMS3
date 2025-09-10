@@ -12,11 +12,17 @@ const { errorHandler } = require('./middleware/errorHandler');
 const { requestLogger } = require('./middleware/logger');
 
 // Import routes
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const companyRoutes = require('./routes/companyRoutes');
+const announcementRoutes = require('./routes/announcementRoutes');
 const employeeRoutes = require('./routes/employeeRoutes');
 const departmentRoutes = require('./routes/departmentRoutes');
 const positionRoutes = require('./routes/positionRoutes');
 const leaveRoutes = require('./routes/leaveRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
+const payslipRoutes = require('./routes/payslipRoutes');
+const performanceRoutes = require('./routes/performanceRoutes');
 
 // Import Swagger setup
 const { setupSwagger } = require('./config/swagger');
@@ -54,11 +60,17 @@ app.get('/health', (req, res) => {
 });
 
 // API routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/company', companyRoutes);
+app.use('/api/v1/announcements', announcementRoutes);
 app.use('/api/v1/employees', employeeRoutes);
 app.use('/api/v1/departments', departmentRoutes);
 app.use('/api/v1/positions', positionRoutes);
 app.use('/api/v1/leaves', leaveRoutes);
 app.use('/api/v1/attendances', attendanceRoutes);
+app.use('/api/v1/payslips', payslipRoutes);
+app.use('/api/v1/performance-reviews', performanceRoutes);
 
 // Setup Swagger documentation
 setupSwagger(app);
