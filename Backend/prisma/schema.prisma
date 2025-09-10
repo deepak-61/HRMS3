@@ -1,0 +1,129 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  employees   Employee[]
+  
+  @@map("departments")
+}
+
+model Position {
+  id          String   @id @default(cuid())
+  title       String   @unique
+  description String?
+  level       Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  employees   Employee[]
+  
+  @@map("positions")
+}
+
+model Employee {
+  id           String   @id @default(cuid())
+  employeeId   String   @unique
+  firstName    String
+  lastName     String
+  email        String   @unique
+  phone        String?
+  address      String?
+  dateOfBirth  DateTime?
+  hireDate     DateTime @default(now())
+  salary       Float?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Foreign Keys
+  departmentId String
+  positionId   String
+  
+  // Relations
+  department   Department @relation(fields: [departmentId], references: [id])
+  position     Position   @relation(fields: [positionId], references: [id])
+  leaves       Leave[]
+  attendances  Attendance[]
+  
+  @@map("employees")
+}
+
+model Leave {
+  id          String      @id @default(cuid())
+  type        LeaveType
+  startDate   DateTime
+  endDate     DateTime
+  reason      String?
+  status      LeaveStatus @default(PENDING)
+  approvedBy  String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  // Foreign Keys
+  employeeId  String
+  
+  // Relations
+  employee    Employee @relation(fields: [employeeId], references: [id])
+  
+  @@map("leaves")
+}
+
+model Attendance {
+  id         String   @id @default(cuid())
+  date       DateTime @default(now())
+  checkIn    DateTime?
+  checkOut   DateTime?
+  hoursWorked Float?
+  status     AttendanceStatus @default(PRESENT)
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  // Foreign Keys
+  employeeId String
+  
+  // Relations
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  
+  @@map("attendances")
+}
+
+enum LeaveType {
+  SICK
+  VACATION
+  PERSONAL
+  MATERNITY
+  PATERNITY
+  EMERGENCY
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  HALF_DAY
+}
