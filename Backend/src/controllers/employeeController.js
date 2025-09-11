@@ -2,255 +2,263 @@ const { prisma } = require('../config/database');
 const { AppError } = require('../middleware/errorHandler');
 const logger = require('../config/logger');
 
-// Get all employees
-const getAllEmployees = async (req, res, next) => {
+// Get employee profile
+const getProfile = async (req, res) => {
   try {
-    const employees = await prisma.employee.findMany({
+    const userId = req.user.id;
+    
+    const employee = await prisma.employee.findFirst({
+      where: { userId },
       include: {
-        department: true,
-        position: true
-      },
-      orderBy: {
-        createdAt: 'desc'
-      }
-    });
-
-    res.status(200).json({
-      status: 'success',
-      results: employees.length,
-      data: employees
-    });
-  } catch (error) {
-    logger.error('Error fetching employees:', error);
-    next(error);
-  }
-};
-
-// Get employee by ID
-const getEmployeeById = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-
-    const employee = await prisma.employee.findUnique({
-      where: { id },
-      include: {
-        department: true,
-        position: true,
-        leaves: true,
-        attendances: {
-          take: 10,
-          orderBy: {
-            date: 'desc'
-          }
+        department: {
+          select: { id: true, name: true }
+        },
+        position: {
+          select: { id: true, title: true }
         }
       }
     });
 
     if (!employee) {
-      return next(new AppError('Employee not found', 404));
+      throw new AppError('Employee profile not found', 404);
     }
 
-    res.status(200).json({
-      status: 'success',
+    res.json({
+      success: true,
       data: employee
     });
   } catch (error) {
-    logger.error('Error fetching employee:', error);
+    logger.error('Get employee profile error:', error);
     next(error);
   }
 };
 
-// Create new employee
-const createEmployee = async (req, res, next) => {
+// Update employee profile
+const updateProfile = async (req, res, next) => {
   try {
-    const {
-      employeeId,
-      firstName,
-      lastName,
-      email,
-      phone,
-      address,
-      dateOfBirth,
-      salary,
-      departmentId,
-      positionId
-    } = req.body;
+    const userId = req.user.id;
+    const { firstName, lastName, email, phone, address } = req.body;
 
-    // Check if employee with email already exists
-    const existingEmployee = await prisma.employee.findUnique({
-      where: { email }
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
     });
 
-    if (existingEmployee) {
-      return next(new AppError('Employee with this email already exists', 400));
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
     }
 
-    // Check if employee ID already exists
-    const existingEmployeeId = await prisma.employee.findUnique({
-      where: { employeeId }
-    });
-
-    if (existingEmployeeId) {
-      return next(new AppError('Employee with this ID already exists', 400));
-    }
-
-    // Verify department exists
-    const department = await prisma.department.findUnique({
-      where: { id: departmentId }
-    });
-
-    if (!department) {
-      return next(new AppError('Department not found', 404));
-    }
-
-    // Verify position exists
-    const position = await prisma.position.findUnique({
-      where: { id: positionId }
-    });
-
-    if (!position) {
-      return next(new AppError('Position not found', 404));
-    }
-
-    const employee = await prisma.employee.create({
+    const updatedEmployee = await prisma.employee.update({
+      where: { id: employee.id },
       data: {
-        employeeId,
         firstName,
         lastName,
         email,
         phone,
-        address,
-        dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : null,
-        salary,
-        departmentId,
-        positionId
+        address
       },
       include: {
-        department: true,
-        position: true
+        department: {
+          select: { id: true, name: true }
+        },
+        position: {
+          select: { id: true, title: true }
+        }
       }
     });
 
-    logger.info(`New employee created: ${employee.id}`);
+    res.json({
+      success: true,
+      data: updatedEmployee,
+      message: 'Profile updated successfully'
+    });
+  } catch (error) {
+    logger.error('Update employee profile error:', error);
+    next(error);
+  }
+};
+
+// Get employee leave requests
+const getLeaveRequests = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
+    });
+
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
+    }
+
+    const leaves = await prisma.leave.findMany({
+      where: { employeeId: employee.id },
+      orderBy: { createdAt: 'desc' }
+    });
+
+    res.json({
+      success: true,
+      data: leaves
+    });
+  } catch (error) {
+    logger.error('Get employee leave requests error:', error);
+    next(error);
+  }
+};
+
+// Create leave request
+const createLeaveRequest = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const { type, startDate, endDate, reason } = req.body;
+
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
+    });
+
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
+    }
+
+    const leave = await prisma.leave.create({
+      data: {
+        type,
+        startDate: new Date(startDate),
+        endDate: new Date(endDate),
+        reason,
+        status: 'PENDING',
+        employeeId: employee.id
+      }
+    });
 
     res.status(201).json({
-      status: 'success',
-      data: employee
+      success: true,
+      data: leave,
+      message: 'Leave request submitted successfully'
     });
   } catch (error) {
-    logger.error('Error creating employee:', error);
+    logger.error('Create leave request error:', error);
     next(error);
   }
 };
 
-// Update employee
-const updateEmployee = async (req, res, next) => {
+// Get employee payslips
+const getPayslips = async (req, res, next) => {
   try {
-    const { id } = req.params;
-    const updateData = req.body;
-
-    // Check if employee exists
-    const existingEmployee = await prisma.employee.findUnique({
-      where: { id }
+    const userId = req.user.id;
+    const { year } = req.query;
+    
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
     });
 
-    if (!existingEmployee) {
-      return next(new AppError('Employee not found', 404));
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
     }
 
-    // If email is being updated, check for duplicates
-    if (updateData.email && updateData.email !== existingEmployee.email) {
-      const emailExists = await prisma.employee.findUnique({
-        where: { email: updateData.email }
-      });
+    const whereClause = { employeeId: employee.id };
+    if (year) {
+      whereClause.year = parseInt(year);
+    }
 
-      if (emailExists) {
-        return next(new AppError('Employee with this email already exists', 400));
+    const payslips = await prisma.payslip.findMany({
+      where: whereClause,
+      orderBy: [
+        { year: 'desc' },
+        { month: 'desc' }
+      ]
+    });
+
+    res.json({
+      success: true,
+      data: payslips
+    });
+  } catch (error) {
+    logger.error('Get employee payslips error:', error);
+    next(error);
+  }
+};
+
+// Download payslip
+const downloadPayslip = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const { id } = req.params;
+    
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
+    });
+
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
+    }
+
+    const payslip = await prisma.payslip.findFirst({
+      where: { 
+        id,
+        employeeId: employee.id
       }
+    });
+
+    if (!payslip) {
+      throw new AppError('Payslip not found', 404);
     }
 
-    // If department is being updated, verify it exists
-    if (updateData.departmentId) {
-      const department = await prisma.department.findUnique({
-        where: { id: updateData.departmentId }
-      });
-
-      if (!department) {
-        return next(new AppError('Department not found', 404));
-      }
+    if (payslip.status === 'PENDING') {
+      throw new AppError('Payslip not yet generated', 400);
     }
 
-    // If position is being updated, verify it exists
-    if (updateData.positionId) {
-      const position = await prisma.position.findUnique({
-        where: { id: updateData.positionId }
-      });
+    // For now, return a simple JSON response
+    // In production, you would generate a PDF here
+    res.json({
+      success: true,
+      data: payslip,
+      message: 'Payslip data retrieved successfully'
+    });
+  } catch (error) {
+    logger.error('Download payslip error:', error);
+    next(error);
+  }
+};
 
-      if (!position) {
-        return next(new AppError('Position not found', 404));
-      }
+// Get employee performance reviews
+const getPerformanceReviews = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    
+    const employee = await prisma.employee.findFirst({
+      where: { userId }
+    });
+
+    if (!employee) {
+      throw new AppError('Employee profile not found', 404);
     }
 
-    // Convert dateOfBirth to Date object if provided
-    if (updateData.dateOfBirth) {
-      updateData.dateOfBirth = new Date(updateData.dateOfBirth);
-    }
-
-    const employee = await prisma.employee.update({
-      where: { id },
-      data: updateData,
+    const reviews = await prisma.performanceReview.findMany({
+      where: { employeeId: employee.id },
       include: {
-        department: true,
-        position: true
-      }
+        reviewer: {
+          select: { firstName: true, lastName: true }
+        }
+      },
+      orderBy: { createdAt: 'desc' }
     });
 
-    logger.info(`Employee updated: ${employee.id}`);
-
-    res.status(200).json({
-      status: 'success',
-      data: employee
-    });
-  } catch (error) {
-    logger.error('Error updating employee:', error);
-    next(error);
-  }
-};
-
-// Delete employee
-const deleteEmployee = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-
-    // Check if employee exists
-    const existingEmployee = await prisma.employee.findUnique({
-      where: { id }
-    });
-
-    if (!existingEmployee) {
-      return next(new AppError('Employee not found', 404));
-    }
-
-    await prisma.employee.delete({
-      where: { id }
-    });
-
-    logger.info(`Employee deleted: ${id}`);
-
-    res.status(204).json({
-      status: 'success',
-      data: null
+    res.json({
+      success: true,
+      data: reviews
     });
   } catch (error) {
-    logger.error('Error deleting employee:', error);
+    logger.error('Get employee performance reviews error:', error);
     next(error);
   }
 };
 
 module.exports = {
-  getAllEmployees,
-  getEmployeeById,
-  createEmployee,
-  updateEmployee,
-  deleteEmployee
+  getProfile,
+  updateProfile,
+  getLeaveRequests,
+  createLeaveRequest,
+  getPayslips,
+  downloadPayslip,
+  getPerformanceReviews
 };

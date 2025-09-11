@@ -65,7 +65,7 @@ const getAllPayslips = async (req, res, next) => {
         orderBy: [
           { year: 'desc' },
           { month: 'desc' },
-          { createdAt: 'desc' }
+          { generatedAt: 'desc' }
         ]
       }),
       prisma.payslip.count({ where })

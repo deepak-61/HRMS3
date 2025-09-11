@@ -23,6 +23,7 @@ const leaveRoutes = require('./routes/leaveRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
 const payslipRoutes = require('./routes/payslipRoutes');
 const performanceRoutes = require('./routes/performanceRoutes');
+const employeeProfileRoutes = require('./routes/employeeRoutes');
 
 // Import Swagger setup
 const { setupSwagger } = require('./config/swagger');
@@ -71,6 +72,7 @@ app.use('/api/v1/leaves', leaveRoutes);
 app.use('/api/v1/attendances', attendanceRoutes);
 app.use('/api/v1/payslips', payslipRoutes);
 app.use('/api/v1/performance-reviews', performanceRoutes);
+app.use('/api/v1/employee', employeeProfileRoutes);
 
 // Setup Swagger documentation
 setupSwagger(app);
