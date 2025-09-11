@@ -7,7 +7,7 @@ const logger = require('../config/logger');
 // Register new user
 const register = async (req, res, next) => {
   try {
-    const { username, email, password, role = 'EMPLOYEE', employeeId } = req.body;
+    const { username, email, password, requestedRole = 'EMPLOYEE', employeeId } = req.body;
 
     // Check if user already exists
     const existingUser = await prisma.user.findFirst({
@@ -32,13 +32,17 @@ const register = async (req, res, next) => {
         username,
         email,
         password: hashedPassword,
-        role
+        role: 'EMPLOYEE',
+        approvalStatus: 'PENDING',
+        requestedRole
       },
       select: {
         id: true,
         username: true,
         email: true,
         role: true,
+        requestedRole: true,
+        approvalStatus: true,
         isActive: true,
         createdAt: true
       }
@@ -62,7 +66,7 @@ const register = async (req, res, next) => {
 
     res.status(201).json({
       status: 'success',
-      message: 'User registered successfully',
+      message: 'Signup submitted. Awaiting admin approval.',
       data: user
     });
   } catch (error) {
@@ -91,6 +95,11 @@ const login = async (req, res, next) => {
 
     if (!user) {
       return next(new AppError('Invalid email or password', 401));
+    }
+
+    // Check approval status
+    if (user.approvalStatus !== 'APPROVED') {
+      return next(new AppError('Account pending approval by admin', 401));
     }
 
     // Check if user is active

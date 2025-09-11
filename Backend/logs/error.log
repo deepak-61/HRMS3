@@ -4,3 +4,5 @@
 {"level":"error","message":"403 - Access denied. Insufficient permissions. - /api/v1/users - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
 {"level":"error","message":"401 - Invalid token. - /api/v1/auth/profile - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
 {"level":"error","message":"401 - Access denied. No token provided. - /api/v1/auth/profile - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"401 - Invalid email or password - /api/v1/auth/login - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:29:35"}
+{"level":"error","message":"401 - Invalid email or password - /api/v1/auth/login - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}

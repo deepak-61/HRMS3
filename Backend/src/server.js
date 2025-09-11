@@ -93,9 +93,9 @@ const startServer = async () => {
     await connectDB();
     
     app.listen(PORT, () => {
-      console.log(`🚀 HRMS Backend Server running on port ${PORT}`);
-      console.log(`📚 API Documentation: http://localhost:${PORT}/api-docs`);
-      console.log(`🏥 Health Check: http://localhost:${PORT}/health`);
+      console.log(`Backend Server runnig on${PORT}`);
+      console.log(` API : http://localhost:${PORT}/api-docs`);
+      console.log(`Health EndPoint: http://localhost:${PORT}/health`);
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);

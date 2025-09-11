@@ -3,6 +3,90 @@ const { prisma } = require('../config/database');
 const { AppError } = require('../middleware/errorHandler');
 const logger = require('../config/logger');
 
+// List pending users (Admin only)
+const getPendingUsers = async (req, res, next) => {
+  try {
+    const users = await prisma.user.findMany({
+      where: { approvalStatus: 'PENDING' },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        requestedRole: true,
+        createdAt: true
+      },
+      orderBy: { createdAt: 'desc' }
+    });
+
+    res.status(200).json({ status: 'success', results: users.length, data: users });
+  } catch (error) {
+    logger.error('Error fetching pending users:', error);
+    next(error);
+  }
+};
+
+// Approve user (Admin only)
+const approveUser = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const user = await prisma.user.findUnique({ where: { id } });
+    if (!user) return next(new AppError('User not found', 404));
+
+    if (user.approvalStatus === 'APPROVED') {
+      return next(new AppError('User already approved', 400));
+    }
+
+    const updated = await prisma.user.update({
+      where: { id },
+      data: {
+        approvalStatus: 'APPROVED',
+        role: user.requestedRole || user.role,
+        approvedBy: req.user.id,
+        approvedAt: new Date(),
+        rejectionReason: null
+      },
+      select: {
+        id: true, username: true, email: true, role: true, approvalStatus: true, approvedAt: true
+      }
+    });
+
+    res.status(200).json({ status: 'success', message: 'User approved', data: updated });
+  } catch (error) {
+    logger.error('Error approving user:', error);
+    next(error);
+  }
+};
+
+// Reject user (Admin only)
+const rejectUser = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { reason } = req.body;
+
+    const user = await prisma.user.findUnique({ where: { id } });
+    if (!user) return next(new AppError('User not found', 404));
+
+    const updated = await prisma.user.update({
+      where: { id },
+      data: {
+        approvalStatus: 'REJECTED',
+        approvedBy: req.user.id,
+        approvedAt: new Date(),
+        rejectionReason: reason || 'No reason provided'
+      },
+      select: {
+        id: true, username: true, email: true, role: true, approvalStatus: true, rejectionReason: true
+      }
+    });
+
+    res.status(200).json({ status: 'success', message: 'User rejected', data: updated });
+  } catch (error) {
+    logger.error('Error rejecting user:', error);
+    next(error);
+  }
+};
+
 // Get all users (Admin only)
 const getAllUsers = async (req, res, next) => {
   try {
@@ -395,5 +479,8 @@ module.exports = {
   createUser,
   updateUser,
   deleteUser,
-  getAuditLogs
+  getAuditLogs,
+  getPendingUsers,
+  approveUser,
+  rejectUser
 };

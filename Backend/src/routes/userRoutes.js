@@ -9,7 +9,10 @@ const {
   createUser,
   updateUser,
   deleteUser,
-  getAuditLogs
+  getAuditLogs,
+  getPendingUsers,
+  approveUser,
+  rejectUser
 } = require('../controllers/userController');
 
 const router = express.Router();
@@ -246,5 +249,10 @@ router.delete('/:id', auditLog('DELETE', 'USER'), catchAsync(deleteUser));
  *         description: Forbidden
  */
 router.get('/audit-logs', catchAsync(getAuditLogs));
+
+// Approval workflow
+router.get('/pending/list', catchAsync(getPendingUsers));
+router.put('/:id/approve', auditLog('APPROVE', 'USER'), catchAsync(approveUser));
+router.put('/:id/reject', auditLog('REJECT', 'USER'), catchAsync(rejectUser));
 
 module.exports = router;

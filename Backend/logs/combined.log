@@ -50,3 +50,26 @@
 {"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 401 1093 - 1.731 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
 {"level":"error","message":"401 - Access denied. No token provided. - /api/v1/auth/profile - GET - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
 {"level":"info","message":"::ffff:127.0.0.1 GET /api/v1/auth/profile 401 1131 - 1.648 ms","service":"hrms-backend","timestamp":"2025-09-11 02:09:17"}
+{"level":"error","message":"401 - Invalid email or password - /api/v1/auth/login - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:29:35"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 401 244 - 301.967 ms","service":"hrms-backend","timestamp":"2025-09-11 02:29:35"}
+{"level":"info","message":"User logged in: cmfeg07zd0000y6d0y4zcfyan","service":"hrms-backend","timestamp":"2025-09-11 02:29:35"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 514 - 269.253 ms","service":"hrms-backend","timestamp":"2025-09-11 02:29:35"}
+{"level":"info","message":"User logged in: cmfeg086t0001y6d0dmke16tm","service":"hrms-backend","timestamp":"2025-09-11 02:29:36"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 533 - 268.791 ms","service":"hrms-backend","timestamp":"2025-09-11 02:29:36"}
+{"level":"error","message":"401 - Invalid email or password - /api/v1/auth/login - POST - ::ffff:127.0.0.1","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 401 244 - 286.149 ms","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"User logged in: cmfeg07zd0000y6d0y4zcfyan","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 514 - 285.200 ms","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"User logged in: cmfeg086t0001y6d0dmke16tm","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"::ffff:127.0.0.1 POST /api/v1/auth/login 200 533 - 269.458 ms","service":"hrms-backend","timestamp":"2025-09-11 02:33:34"}
+{"level":"info","message":"::1 GET /health 200 119 - 1.900 ms","service":"hrms-backend","timestamp":"2025-09-11 02:33:59"}
+{"level":"info","message":"::1 GET /api-docs/ 304 - - 2.514 ms","service":"hrms-backend","timestamp":"2025-09-11 02:37:00"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui.css 304 - - 2.491 ms","service":"hrms-backend","timestamp":"2025-09-11 02:37:00"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-bundle.js 304 - - 1.622 ms","service":"hrms-backend","timestamp":"2025-09-11 02:37:00"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-standalone-preset.js 304 - - 0.400 ms","service":"hrms-backend","timestamp":"2025-09-11 02:37:00"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-init.js 200 95346 - 1.480 ms","service":"hrms-backend","timestamp":"2025-09-11 02:37:00"}
+{"level":"info","message":"::1 GET /api-docs/ 304 - - 2.670 ms","service":"hrms-backend","timestamp":"2025-09-11 12:00:34"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui.css 304 - - 3.731 ms","service":"hrms-backend","timestamp":"2025-09-11 12:00:34"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-bundle.js 304 - - 4.035 ms","service":"hrms-backend","timestamp":"2025-09-11 12:00:34"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-init.js 304 - - 0.426 ms","service":"hrms-backend","timestamp":"2025-09-11 12:00:34"}
+{"level":"info","message":"::1 GET /api-docs/swagger-ui-standalone-preset.js 304 - - 6.262 ms","service":"hrms-backend","timestamp":"2025-09-11 12:00:34"}
